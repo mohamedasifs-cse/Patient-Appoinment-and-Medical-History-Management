@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-
 const appointmentSchema = new mongoose.Schema(
   {
     patient: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -16,6 +15,4 @@ const appointmentSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
-// Use 'appointments' collection explicitly
 module.exports = mongoose.model('Appointment', appointmentSchema, 'appointments');

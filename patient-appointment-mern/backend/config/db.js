@@ -1,15 +1,12 @@
 const mongoose = require('mongoose');
-
 const connectDB = async () => {
   try {
     const baseUri = process.env.MONGO_URI;
     if (!baseUri) {
       throw new Error('MONGO_URI is not set in environment');
     }
-
     // Configure mongoose settings for better connection handling
     mongoose.set('strictQuery', false);
-
     const conn = await mongoose.connect(baseUri, {
       serverSelectionTimeoutMS: 30000,
       socketTimeoutMS: 45000,
@@ -18,7 +15,6 @@ const connectDB = async () => {
       maxIdleTimeMS: 60000,
       connectTimeoutMS: 30000,
     });
-
     console.log(`✅ MongoDB connected: ${conn.connection.host}`);
     return true;
   } catch (err) {
@@ -30,5 +26,4 @@ const connectDB = async () => {
     throw err; // Throw error to handle in server.js
   }
 };
-
 module.exports = connectDB;

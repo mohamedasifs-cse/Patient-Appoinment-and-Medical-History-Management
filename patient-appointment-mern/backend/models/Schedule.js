@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-
 const scheduleSchema = new mongoose.Schema(
   {
     doctor: {
@@ -39,32 +38,27 @@ const scheduleSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
 // Generate available time slots based on start/end time and duration
 scheduleSchema.pre('save', function (next) {
   if (this.isModified('timeSlots')) {
     this.timeSlots.forEach(slot => {
       const slots = [];
       const [startHour, startMin] = slot.startTime.split(':').map(Number);
-      const [endHour, endMin] = slot.endTime.split(':').map(Number);
-      
+      const [endHour, endMin] = slot.endTime.split(':').map(Number); 
       let currentTime = new Date();
       currentTime.setHours(startHour, startMin, 0, 0);
       const endTime = new Date();
       endTime.setHours(endHour, endMin, 0, 0);
-
       while (currentTime < endTime) {
         slots.push({
           time: `${String(currentTime.getHours()).padStart(2, '0')}:${String(currentTime.getMinutes()).padStart(2, '0')}`,
           isBooked: false
         });
         currentTime.setMinutes(currentTime.getMinutes() + slot.slotDuration);
-      }
-      
+      }    
       slot.slots = slots;
     });
   }
   next();
 });
-
 module.exports = mongoose.model('Schedule', scheduleSchema, 'schedules');

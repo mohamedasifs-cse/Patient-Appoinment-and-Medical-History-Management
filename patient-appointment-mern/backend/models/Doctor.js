@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-
 const doctorSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
@@ -9,7 +8,7 @@ const doctorSchema = new mongoose.Schema(
     specialization: { type: String, required: true },
     licenseNumber: { type: String, required: true, unique: true },
     phone: { type: String },
-    experience: { type: Number }, // Years of experience
+    experience: { type: Number }, 
     qualification: { type: String },
     availability: [
       {
@@ -19,8 +18,8 @@ const doctorSchema = new mongoose.Schema(
         },
         timeSlots: [
           {
-            startTime: { type: String }, // Format: "09:00"
-            endTime: { type: String },   // Format: "17:00"
+            startTime: { type: String }, 
+            endTime: { type: String },   
             isAvailable: { type: Boolean, default: true }
           }
         ]
@@ -30,13 +29,11 @@ const doctorSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
 // Auto-generate doctor ID
 doctorSchema.pre('save', async function () {
   if (this.isNew && !this.doctorId) {
     this.doctorId = 'DR' + Date.now() + Math.random().toString(36).substr(2, 4).toUpperCase();
   }
 });
-
 // Use 'doctors' collection explicitly
 module.exports = mongoose.model('Doctor', doctorSchema, 'doctors');

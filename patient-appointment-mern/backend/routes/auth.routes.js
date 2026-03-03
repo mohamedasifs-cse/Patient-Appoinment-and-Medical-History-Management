@@ -5,29 +5,23 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { auth } = require('../middleware/authMiddleware');
 const Doctor = require('../models/Doctor');
-
 // Register doctor via auth namespace (fallback)
 router.post('/register-doctor', async (req, res) => {
   try {
     const { name, email, password, specialization, licenseNumber, phone, experience, qualification } = req.body;
-
     if (!name || !email || !password || !specialization || !licenseNumber) {
       return res.status(400).json({ message: 'Please provide name, email, password, specialization, and license number' });
     }
-
     const existingDoctor = await Doctor.findOne({ email });
     if (existingDoctor) {
       return res.status(400).json({ message: 'Doctor with this email already exists' });
     }
-
     const existingLicense = await Doctor.findOne({ licenseNumber });
     if (existingLicense) {
       return res.status(400).json({ message: 'License number already registered' });
     }
-
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
-
     const newDoctor = new Doctor({
       name,
       email,
@@ -38,15 +32,12 @@ router.post('/register-doctor', async (req, res) => {
       experience: experience || 0,
       qualification: qualification || ''
     });
-
     const savedDoctor = await newDoctor.save();
-
     const token = jwt.sign(
       { id: savedDoctor._id, email: savedDoctor.email, role: 'doctor' },
       process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
-
     res.status(201).json({
       message: 'Doctor registration successful',
       token,

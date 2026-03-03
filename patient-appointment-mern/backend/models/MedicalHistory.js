@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-
 const medicalHistorySchema = new mongoose.Schema(
   {
     patient: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -10,6 +9,5 @@ const medicalHistorySchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
 // Use 'medicalhistories' collection explicitly
 module.exports = mongoose.model('MedicalHistory', medicalHistorySchema, 'medicalhistories');

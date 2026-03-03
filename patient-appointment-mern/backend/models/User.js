@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
@@ -14,13 +13,11 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
 // Auto-generate patient ID
 userSchema.pre('save', async function () {
   if (this.isNew && this.role === 'patient' && !this.patientId) {
     this.patientId = 'P' + Date.now() + Math.random().toString(36).substr(2, 5).toUpperCase();
   }
 });
-
 // Use 'patients' collection instead of 'users'
 module.exports = mongoose.model('User', userSchema, 'patients');
